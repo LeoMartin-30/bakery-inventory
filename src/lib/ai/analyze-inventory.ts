@@ -52,7 +52,7 @@ const USER_TEXT: Record<CaptureType, string> = {
 export async function analyzeImage(input: AnalysisInput, deps: Deps = {}): Promise<AnalysisResult> {
   const env = deps.env ?? process.env;
   const build = deps.model ?? ((r: Route) => sdkModel(r, env));
-  const timeout = deps.timeoutMs ?? Number(env.AI_TIMEOUT_MS || 25_000);
+  const timeout = deps.timeoutMs ?? Number(env.AI_TIMEOUT_MS || 35_000);
   const delivery = input.type === "delivery_note";
   const failures: string[] = [];
 

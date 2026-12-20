@@ -38,4 +38,12 @@ Un inventaire verrouillé ne peut plus être modifié ni rouvert (triggers en ba
 - Étape 1, fondation : faite.
 - Étape 2, base de données + seed catalogue : faite.
 - Étape 3, service IA : faite (`src/lib/ai/`), testée avec des modèles simulés. Essai réel : `npm run analyze -- photo.jpg shelf_photo`.
-- Étape 4, capture hors-ligne + upload : à venir.
+- Étape 4, capture hors-ligne : compression WebP/JPEG côté téléphone, file IndexedDB (Dexie), upload direct dans le bucket par URL signée, analyse en arrière-plan (`after()`), bouton « Relancer », cron quotidien de rattrapage.
+- Étape 5, validation au pouce + exports : lignes à vérifier en tête, `+`/`−` et crans 10-100 %, verrouillage définitif, export XLSX (3 onglets) et CSV Excel FR.
+
+## Déployer
+
+```bash
+bash scripts/vercel-env.sh     # copie les variables de .env.local vers Vercel (noms seulement affichés)
+npx vercel deploy --prod
+```
