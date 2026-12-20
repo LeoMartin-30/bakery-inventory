@@ -1,0 +1,40 @@
+{
+  "name": "bakery-inventory",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "tsx --conditions=react-server --test $(find src -name '*.test.ts')",
+    "db:check": "tsx --env-file=.env.local scripts/check-db.mts",
+    "analyze": "tsx --env-file=.env.local scripts/analyze-photo.mts"
+  },
+  "dependencies": {
+    "@ai-sdk/google": "^4.0.146",
+    "@ai-sdk/mistral": "^4.0.104",
+    "@supabase/supabase-js": "^2.120.1",
+    "ai": "^7.1.15",
+    "dexie": "^4.4.7",
+    "exceljs": "^4.4.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
+    "ws": "^8.23.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/ws": "^8.18.2",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
+    "tailwindcss": "4.3.3",
+    "tsx": "^4.23.16",
+    "typescript": "^5"
+  }
+}
